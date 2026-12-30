@@ -15,7 +15,13 @@ XCC blames you for any failed bestowing ceremony, whether you let it expire, a r
 Left alone, a neutral XCC drifts towards war: every 50 days vanilla lowers its goodwill by 10. If XCC's goodwill is below 0 and your colony is worth at least 14,000 silver, XCC sends a 10-member squad to "keep relations good" instead. They walk in to where caravans unload, take silver from anywhere on the map and leave. The silver buys goodwill back as a vanilla gift would (40 silver per point at 0 or below, less above that), and the squad takes no more than it needs to bring XCC up to 80, just past an alliance at 75. If they find no silver, the usual drop applies.
 
 [h2]Hair under helmets[/h2]
-Hair no longer sticks out around Weazel helmets. Only the part below the helmet is drawn, narrowed to fit it. Looks only.
+Weazel helmets hide the ears but not the hair, so the whole hairstyle sticks out around them. This fits the hair to the helmet instead of hiding all of it:
+[list]
+[*]Hair above the helmet's lower edge is hidden, except bangs in the face opening and hair behind a clear visor.
+[*]Hair coming out below the helmet is narrowed to the helmet's width, then widens back to its own shape further down.
+[*]The fitted hair is made in game from Weazel Mode's own textures, once for each hairstyle and helmet when it is first seen, and then reused. No texture is replaced, and changes to Weazel Mode's art carry over.
+[*]When the helmet is off or not shown, the full hair is drawn as usual.
+[/list]
 
 [h2]Notes[/h2][list]
 [*]Strike teams do not carry off caravan members you have captured or put in a bed.
