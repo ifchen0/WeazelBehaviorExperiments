@@ -15,7 +15,7 @@ XCC blames you for any failed bestowing ceremony, whether you let it expire, a r
 Left alone, a neutral XCC drifts towards war: every 50 days vanilla lowers its goodwill by 10. If XCC's goodwill is below 0 and your colony is worth at least 14,000 silver, XCC sends a 10-member squad to "keep relations good" instead. They walk in to where caravans unload, take silver from anywhere on the map and leave. The silver buys goodwill back as a vanilla gift would (40 silver per point at 0 or below, less above that), and the squad takes no more than it needs to bring XCC up to 80, just past an alliance at 75. If they find no silver, the usual drop applies.
 
 [h2]Hair under helmets[/h2]
-Weazel helmets hide the ears but not the hair, so the whole hairstyle sticks out around them. This fits the hair to the helmet instead of hiding all of it (the last picture above shows how):
+Weazel helmets hide the ears but not the hair, so the whole hairstyle sticks out around them. This fits the hair to the helmet instead of hiding all of it (the diagram above shows how):
 [list]
 [*]Hair above the helmet's lower edge is hidden, except bangs in the face opening and hair behind a clear visor.
 [*]Measuring: the width of the hair in a 40 px band at the helmet's lower edge is compared with the helmet's widest part. In side view it is compared with the helmet's width at that edge. Sizes are for a 512 px hair texture.
@@ -26,13 +26,15 @@ Weazel helmets hide the ears but not the hair, so the whole hairstyle sticks out
 [*]When the helmet is off or not shown, the full hair is drawn as usual.
 [/list]
 
+[h2]Compatibility fix: tree canopies[/h2]
+With a mod that draws trees over pawns, such as Better Trees, Weazel clothes, ears and tails showed on top of the canopies in some facings. They now stay under them (the last picture above). Looks only, no setting.
+
 [h2]Notes[/h2][list]
 [*]Strike teams do not carry off caravan members you have captured or put in a bed.
 [*]A strike team member carries off the most valuable load within a wide radius, a defeated caravan's goods and your stockpiles alike, or leaves empty-handed. Squads collecting from you take one stack of silver each. Strike teams leave closed rooms alone; a squad you called in knows its way around and opens your doors.
 [*]A message in the top-left corner appears when something touches you: a strike team arriving, a squad taking your silver (no letters). Looting a beaten caravan and collecting battlefield gear happen without one.
 [*]Attacking the team turns XCC hostile, as with any neutral visitor.
 [*]The caravan chance, the kidnapping, the wasted-time behaviour, the battlefield spoils, the ceremony goodwill loss, the relations squad (with its wealth threshold) and the hair under helmets can be changed in the mod settings.
-[*]Weazel clothes, ears and tails no longer show on top of tree canopies when a mod such as Better Trees draws trees over pawns. Looks only.
 [*]Safe to add to an existing save. Remove it only when no XCC strike team or collecting squad is on the map.
 [/list]
 [hr][/hr]
