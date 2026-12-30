@@ -14,10 +14,10 @@ namespace WeazelBehaviorExperiments
 
         private static readonly Dictionary<Texture2D, byte[]> helmetAlpha = new Dictionary<Texture2D, byte[]>();
 
-        public static Texture2D Bake(Texture2D hair, Texture2D helmet, bool side, Placement placement)
+        public static Texture2D Bake(Texture2D hair, Texture2D helmet, bool side, int chin, Placement placement)
         {
             int w = hair.width, h = hair.height;
-            Color32[] pixels = Trim(ReadTopDown(hair), HelmetMask(helmet, w, h, placement), w, h, side);
+            Color32[] pixels = Trim(ReadTopDown(hair), HelmetMask(helmet, w, h, placement), w, h, side, chin);
             var result = new Texture2D(w, h, TextureFormat.RGBA32, true)
             {
                 name = hair.name + "_" + helmet.name,
@@ -61,7 +61,7 @@ namespace WeazelBehaviorExperiments
             return mask;
         }
 
-        private static Color32[] Trim(Color32[] hair, bool[] mask, int w, int h, bool side)
+        private static Color32[] Trim(Color32[] hair, bool[] mask, int w, int h, bool side, int chin)
         {
             float px = w / 512f;
             // Helmet outline: first / last covered pixel of every row and column (last is exclusive, -1 = none).
@@ -133,7 +133,50 @@ namespace WeazelBehaviorExperiments
                     if (!keep) result[row + x] = default;
                 }
             }
+            if (chin != 0) DropChinLocks(result, mask, w, h, chin, center, Mathf.Lerp(Array.FindIndex(rowFrom, x => x >= 0), Array.FindLastIndex(rowFrom, x => x >= 0), 0.6f), Mathf.RoundToInt(3f * px));
             return result;
+        }
+
+        // A lock in front of the face passes behind a closed helmet and only its tip shows, as if growing from the chin.
+        // Drops visible hair that lies wholly in the front half, low down; hair joined to the back of the head stays whole.
+        private static void DropChinLocks(Color32[] hair, bool[] mask, int w, int h, int chin, float center, float low, int margin)
+        {
+            var seen = new bool[w * h];
+            var lockPixels = new List<int>();
+            for (int start = 0; start < hair.Length; start++)
+            {
+                if (seen[start] || !Visible(start)) continue;
+                lockPixels.Clear();
+                lockPixels.Add(start);
+                seen[start] = true;
+                bool front = true;
+                int lowest = 0;
+                for (int i = 0; i < lockPixels.Count; i++)
+                {
+                    int p = lockPixels[i], x = p % w, y = p / w;
+                    front &= (x - center) * chin > 0f;
+                    lowest = Math.Max(lowest, y);
+                    if (x > 0) Visit(p - 1);
+                    if (x < w - 1) Visit(p + 1);
+                    if (y > 0) Visit(p - w);
+                    if (y < h - 1) Visit(p + w);
+                }
+                if (!front || lowest <= low) continue;
+                // The margin takes the soft edge along.
+                foreach (int p in lockPixels)
+                    for (int y = Math.Max(0, p / w - margin); y <= Math.Min(h - 1, p / w + margin); y++)
+                        for (int x = Math.Max(0, p % w - margin); x <= Math.Min(w - 1, p % w + margin); x++)
+                            hair[y * w + x] = default;
+            }
+
+            bool Visible(int p) => hair[p].a > 128 && !mask[p];
+
+            void Visit(int p)
+            {
+                if (seen[p] || !Visible(p)) return;
+                seen[p] = true;
+                lockPixels.Add(p);
+            }
         }
 
         private static float Squeeze(float room, float hairWidth) => Mathf.Clamp(room / Mathf.Max(1f, hairWidth), 0.05f, 1f);
