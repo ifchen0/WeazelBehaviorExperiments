@@ -15,10 +15,13 @@ XCC blames you for any failed bestowing ceremony, whether you let it expire, a r
 Left alone, a neutral XCC drifts towards war: every 50 days vanilla lowers its goodwill by 10. If XCC's goodwill is below 0 and your colony is worth at least 14,000 silver, XCC sends a 10-member squad to "keep relations good" instead. They walk in to where caravans unload, take silver from anywhere on the map and leave. The silver buys goodwill back as a vanilla gift would (40 silver per point at 0 or below, less above that), and the squad takes no more than it needs to bring XCC up to 80, just past an alliance at 75. If they find no silver, the usual drop applies.
 
 [h2]Hair under helmets[/h2]
-Weazel helmets hide the ears but not the hair, so the whole hairstyle sticks out around them. This fits the hair to the helmet instead of hiding all of it:
+Weazel helmets hide the ears but not the hair, so the whole hairstyle sticks out around them. This fits the hair to the helmet instead of hiding all of it (the last picture above shows how):
 [list]
 [*]Hair above the helmet's lower edge is hidden, except bangs in the face opening and hair behind a clear visor.
-[*]Hair coming out below the helmet is narrowed to the helmet's width, then widens back to its own shape further down.
+[*]Measuring: the width of the hair in a 40 px band at the helmet's lower edge is compared with the helmet's widest part. In side view it is compared with the helmet's width at that edge. Sizes are for a 512 px hair texture.
+[*]Too wide: the hair is narrowed to the helmet's width. Only the outer 30% of each side changes, most at the edge and fading out over the next 110 px, so the hair next to the face and the ends of long hair stay as they are.
+[*]Tips that flick outwards (front and back view): if the hair fits inside the helmet at its widest part and the tips reach out at least 21 px further, they are not narrowed and stay pointed.
+[*]Side view of closed helmets: a loose front lock that would only show below the chin is hidden.
 [*]The fitted hair is made in game from Weazel Mode's own textures, once for each hairstyle and helmet when it is first seen, and then reused. No texture is replaced, and changes to Weazel Mode's art carry over.
 [*]When the helmet is off or not shown, the full hair is drawn as usual.
 [/list]
