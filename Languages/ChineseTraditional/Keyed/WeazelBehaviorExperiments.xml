@@ -14,6 +14,8 @@
   <WBE_DriftPlunder_Desc>原版每50天會讓XCC的好感度往長期好感度下滑10點。若XCC與你中立、好感度低於0，且你的殖民地夠富裕，XCC會改派一支小隊來拿走全地圖的銀幣（會自己開門，不會動其他物品）。帶走的銀幣照原版送禮算法換回好感度（好感度0以下時40銀=1點，越友好換得越少）。整隊最多只拿到讓好感度回到80的量（75以上即為同盟）；找不到銀幣就照原版下滑。</WBE_DriftPlunder_Desc>
   <WBE_DriftPlunderMinWealth>XCC來搜刮的最低殖民地財富：{0}</WBE_DriftPlunderMinWealth>
   <WBE_DriftPlunderMinWealth_Desc>以財富最高的玩家基地計算，低於這個值時照原版好感度下滑。預設14000是原版財富開始增加襲擊點數的門檻。</WBE_DriftPlunderMinWealth_Desc>
+  <WBE_HelmetHair>鼬族頭盔只露出下方的頭髮</WBE_HelmetHair>
+  <WBE_HelmetHair_Desc>頭髮不再從鼬族頭盔四周穿出，只畫出頭盔下方的部分，並收窄到符合頭盔寬度。只影響外觀。</WBE_HelmetHair_Desc>
 
   <WBE_CaravanRaidArrived>一支{XCC_name}突擊隊尾隨{CARAVAN_name}的商隊而來，準備襲擊商隊。</WBE_CaravanRaidArrived>
   <WBE_DriftPlunderArrived>{FACTION_name}派了一支小隊來「維持良好關係」，正要拿走你的銀幣。</WBE_DriftPlunderArrived>

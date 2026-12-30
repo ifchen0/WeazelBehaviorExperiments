@@ -34,6 +34,8 @@ namespace WeazelBehaviorExperiments
 
         public bool IsTrackedAidLord(Lord lord) => aidLords.Contains(lord.loadID);
 
+        public override void MapComponentUpdate() => HelmetHair.Update();
+
         public override void MapComponentTick()
         {
             int now = Find.TickManager.TicksGame;
