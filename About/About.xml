@@ -38,6 +38,7 @@ Notes
 - A strike team member carries off the most valuable load within a wide radius, your stockpiles included, or leaves empty-handed. Squads collecting from you take one stack of silver each. Strike teams leave closed rooms alone; a squad you called in knows its way around and opens your doors.
 - A message in the top-left corner appears when something touches you: a strike team arriving, a squad taking your silver (no letters). Looting a beaten caravan and collecting battlefield gear happen without one.
 - Attacking the team turns XCC hostile, as with any neutral visitor.
+- Weazel clothes, ears and tails no longer show on top of tree canopies when a mod such as Better Trees draws trees over pawns. Looks only.
 - Safe to add to an existing save. Remove it only when no XCC strike team or collecting squad is on the map.</description>
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>

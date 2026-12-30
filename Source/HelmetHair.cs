@@ -18,7 +18,7 @@ namespace WeazelBehaviorExperiments
     [StaticConstructorOnStartup]
     public static class HelmetHair
     {
-        private const string WeazelModeId = "wherewolf.weazelracemod";
+        public const string WeazelModeId = "wherewolf.weazelracemod";
 
         // What to draw instead of the hair node's own materials while the helmet is drawn. Indexed by Rot4.
         private class Trim

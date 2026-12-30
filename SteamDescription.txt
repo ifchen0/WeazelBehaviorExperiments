@@ -32,6 +32,7 @@ Weazel helmets hide the ears but not the hair, so the whole hairstyle sticks out
 [*]A message in the top-left corner appears when something touches you: a strike team arriving, a squad taking your silver (no letters). Looting a beaten caravan and collecting battlefield gear happen without one.
 [*]Attacking the team turns XCC hostile, as with any neutral visitor.
 [*]The caravan chance, the kidnapping, the wasted-time behaviour, the battlefield spoils, the ceremony goodwill loss, the relations squad (with its wealth threshold) and the hair under helmets can be changed in the mod settings.
+[*]Weazel clothes, ears and tails no longer show on top of tree canopies when a mod such as Better Trees draws trees over pawns. Looks only.
 [*]Safe to add to an existing save. Remove it only when no XCC strike team or collecting squad is on the map.
 [/list]
 [hr][/hr]
