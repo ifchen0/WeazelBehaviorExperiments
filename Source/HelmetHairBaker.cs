@@ -11,6 +11,7 @@ namespace WeazelBehaviorExperiments
         private const float BrimOverlap = 12f; // hair starts this far up behind the helmet's lower edge
         private const float Ease = 110f;       // the squeezed hair is back to its own width this far below the brim
         private const float Inner = 0.7f;      // hair within this part of the helmet's half width is not squeezed
+        private const float Flick = 21f;       // tips reaching out this much further than the hair above them flick outwards
 
         private static readonly Dictionary<Texture2D, byte[]> helmetAlpha = new Dictionary<Texture2D, byte[]>();
 
@@ -109,6 +110,19 @@ namespace WeazelBehaviorExperiments
             float squeezeLeft = Squeeze(innerLeft - openLeft - inset, innerLeft - hairLeft);
             float squeezeRight = Squeeze(openRight - inset - innerRight, hairRight - innerRight);
 
+            // From the front or back, hair that fits into the helmet where it is widest and only flicks out further down keeps
+            // its shape from the row where it leaves the opening. Squeezing would turn the pointed tips into round lumps.
+            int freeLeft = brim, freeRight = brim;
+            if (!side)
+            {
+                int widestLow = 0, maxSpan = 0;
+                for (int y = 0; y < brim; y++) maxSpan = Math.Max(maxSpan, rowTo[y] - rowFrom[y]);
+                for (int y = 0; y < brim; y++)
+                    if (rowTo[y] - rowFrom[y] >= maxSpan - 4f * px) widestLow = y;
+                if (FlicksOut(widestLow, true, ref freeLeft)) squeezeLeft = 1f;
+                if (FlicksOut(widestLow, false, ref freeRight)) squeezeRight = 1f;
+            }
+
             // Above the widest row, the outline also cuts off what would show beside the helmet's ears.
             int widest = 0, widestSpan = -1;
             for (int y = 0; y < brim; y++)
@@ -130,11 +144,37 @@ namespace WeazelBehaviorExperiments
                 {
                     bool keep = x >= left + edge && x < right - edge && colFrom[x] >= 0 && y >= colFrom[x] + top;
                     if (keep && y < widest) keep = x > rowFrom[y] + rowEdge && x < rowTo[y] - rowEdge;
-                    if (!keep) result[row + x] = default;
+                    if (!keep && y < (x < mid ? freeLeft : freeRight)) result[row + x] = default;
                 }
             }
             if (chin != 0) DropChinLocks(result, mask, w, h, chin, center, Mathf.Lerp(Array.FindIndex(rowFrom, x => x >= 0), Array.FindLastIndex(rowFrom, x => x >= 0), 0.6f), Mathf.RoundToInt(3f * px));
             return result;
+
+            // 'free' becomes the row where the tips leave the opening.
+            bool FlicksOut(int widestLow, bool leftSide, ref int free)
+            {
+                int above = Overhang(widestLow, leftSide), most = above;
+                for (int y = widestLow; y < Math.Min(h, brim + 2 * band); y++) most = Math.Max(most, Overhang(y, leftSide));
+                if (above == -w || above > inset || most - above < Flick * px) return false;
+                while (free > widestLow && Overhang(free, leftSide) > Math.Max(0, above)) free--;
+                return true;
+            }
+
+            // How far the hair reaches past the helmet's opening on one side of a row; negative while it is inside.
+            int Overhang(int y, bool leftSide)
+            {
+                if (leftSide)
+                {
+                    for (int x = 0; x < mid; x++)
+                        if (hair[y * w + x].a > 128) return openLeft - x;
+                }
+                else
+                {
+                    for (int x = w - 1; x >= mid; x--)
+                        if (hair[y * w + x].a > 128) return x + 1 - openRight;
+                }
+                return -w;
+            }
         }
 
         // A lock in front of the face passes behind a closed helmet and only its tip shows, as if growing from the chin.
