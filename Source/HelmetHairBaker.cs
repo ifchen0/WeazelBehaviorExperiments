@@ -12,13 +12,16 @@ namespace WeazelBehaviorExperiments
         private const float Ease = 110f;       // the squeezed hair is back to its own width this far below the brim
         private const float Inner = 0.7f;      // hair within this part of the helmet's half width is not squeezed
         private const float Flick = 21f;       // tips reaching out this much further than the hair above them flick outwards
+        private const float Sliver = 7f;       // hair reaching out less than this from the helmet shows as a stray 1 px line
+        private const float ClosedStub = 26f;  // the same for a whole piece of hair under a closed helmet, which hides most short hair
+        private const float SoftEdge = 4f;     // hidden hair keeps this far from the helmet's half transparent edge
 
         private static readonly Dictionary<Texture2D, byte[]> helmetAlpha = new Dictionary<Texture2D, byte[]>();
 
-        public static Texture2D Bake(Texture2D hair, Texture2D helmet, bool side, int chin, Placement placement)
+        public static Texture2D Bake(Texture2D hair, Texture2D helmet, bool side, bool closed, Placement placement)
         {
             int w = hair.width, h = hair.height;
-            Color32[] pixels = Trim(ReadTopDown(hair), HelmetMask(helmet, w, h, placement), w, h, side, chin);
+            Color32[] pixels = Trim(ReadTopDown(hair), HelmetMask(helmet, w, h, placement), w, h, side, closed);
             var result = new Texture2D(w, h, TextureFormat.RGBA32, true)
             {
                 name = hair.name + "_" + helmet.name,
@@ -62,7 +65,7 @@ namespace WeazelBehaviorExperiments
             return mask;
         }
 
-        private static Color32[] Trim(Color32[] hair, bool[] mask, int w, int h, bool side, int chin)
+        private static Color32[] Trim(Color32[] hair, bool[] mask, int w, int h, bool side, bool closed)
         {
             float px = w / 512f;
             // Helmet outline: first / last covered pixel of every row and column (last is exclusive, -1 = none).
@@ -147,7 +150,7 @@ namespace WeazelBehaviorExperiments
                     if (!keep && y < (x < mid ? freeLeft : freeRight)) result[row + x] = default;
                 }
             }
-            if (chin != 0) DropChinLocks(result, mask, w, h, chin, center, Mathf.Lerp(Array.FindIndex(rowFrom, x => x >= 0), Array.FindLastIndex(rowFrom, x => x >= 0), 0.6f), Mathf.RoundToInt(3f * px));
+            DropSlivers(result, mask, w, h, Mathf.RoundToInt(Sliver * px), Mathf.RoundToInt((closed ? ClosedStub : Sliver) * px), Mathf.RoundToInt(SoftEdge * px));
             return result;
 
             // 'free' becomes the row where the tips leave the opening.
@@ -177,45 +180,82 @@ namespace WeazelBehaviorExperiments
             }
         }
 
-        // A lock in front of the face passes behind a closed helmet and only its tip shows, as if growing from the chin.
-        // Drops visible hair that lies wholly in the front half, low down; hair joined to the back of the head stays whole.
-        private static void DropChinLocks(Color32[] hair, bool[] mask, int w, int h, int chin, float center, float low, int margin)
+        // Hair that barely reaches past the helmet looks like a stray line or a cut-off stub, so it is hidden: thin rims
+        // along the helmet (less than 'sliver' out) and whole pieces that never get 'stub' out. Hidden hair is also cleared
+        // under the helmet's edge, where it would shine through the half transparent pixels.
+        private static void DropSlivers(Color32[] hair, bool[] mask, int w, int h, int sliver, int stub, int softEdge)
         {
-            var seen = new bool[w * h];
-            var lockPixels = new List<int>();
-            for (int start = 0; start < hair.Length; start++)
+            int n = w * h, head = 0, tail = 0;
+            var queue = new int[n];
+            // Outside = joined to the picture's border; a hole in the helmet (clear visor) is not.
+            var outside = new bool[n];
+            for (int x = 0; x < w; x++) { AddOutside(x); AddOutside(n - 1 - x); }
+            for (int y = 0; y < h; y++) { AddOutside(y * w); AddOutside(y * w + w - 1); }
+            while (head < tail)
             {
-                if (seen[start] || !Visible(start)) continue;
-                lockPixels.Clear();
-                lockPixels.Add(start);
-                seen[start] = true;
-                bool front = true;
-                int lowest = 0;
-                for (int i = 0; i < lockPixels.Count; i++)
-                {
-                    int p = lockPixels[i], x = p % w, y = p / w;
-                    front &= (x - center) * chin > 0f;
-                    lowest = Math.Max(lowest, y);
-                    if (x > 0) Visit(p - 1);
-                    if (x < w - 1) Visit(p + 1);
-                    if (y > 0) Visit(p - w);
-                    if (y < h - 1) Visit(p + w);
-                }
-                if (!front || lowest <= low) continue;
-                // The margin takes the soft edge along.
-                foreach (int p in lockPixels)
-                    for (int y = Math.Max(0, p / w - margin); y <= Math.Min(h - 1, p / w + margin); y++)
-                        for (int x = Math.Max(0, p % w - margin); x <= Math.Min(w - 1, p % w + margin); x++)
-                            hair[y * w + x] = default;
+                int p = queue[head++], x = p % w;
+                if (x > 0) AddOutside(p - 1);
+                if (x < w - 1) AddOutside(p + 1);
+                if (p >= w) AddOutside(p - w);
+                if (p < n - w) AddOutside(p + w);
             }
 
-            bool Visible(int p) => hair[p].a > 128 && !mask[p];
-
-            void Visit(int p)
+            var start = new bool[n];
+            var visible = new bool[n];
+            for (int p = 0; p < n; p++)
             {
-                if (seen[p] || !Visible(p)) return;
-                seen[p] = true;
-                lockPixels.Add(p);
+                start[p] = !outside[p];
+                visible[p] = outside[p] && hair[p].a > 8;
+            }
+            int[] reach = Distance(null, stub - 1);
+            // Pieces that get far enough out, then their hair within a short way of where it is no longer a thin rim.
+            for (int p = 0; p < n; p++) start[p] = visible[p] && reach[p] < 0;
+            int[] piece = Distance(visible, n);
+            for (int p = 0; p < n; p++) start[p] = piece[p] >= 0 && (reach[p] < 0 || reach[p] >= sliver);
+            int[] kept = Distance(visible, 2 * sliver);
+            for (int p = 0; p < n; p++) start[p] = kept[p] >= 0;
+            int[] nearKept = Distance(null, softEdge + 2);
+            int[] depth = Distance(null, softEdge, outside);
+            for (int p = 0; p < n; p++)
+                if (visible[p] ? kept[p] < 0 : depth[p] >= 0 && nearKept[p] < 0) hair[p] = default;
+
+            void AddOutside(int p)
+            {
+                if (outside[p] || mask[p]) return;
+                outside[p] = true;
+                queue[tail++] = p;
+            }
+
+            // Steps from the nearest start pixel, moving only inside 'within'; -1 where that is over 'limit' or impossible.
+            int[] Distance(bool[] within, int limit, bool[] from = null)
+            {
+                from = from ?? start;
+                var steps = new int[n];
+                head = tail = 0;
+                for (int p = 0; p < n; p++)
+                {
+                    if (!from[p]) { steps[p] = -1; continue; }
+                    // A pixel with start pixels all around has nowhere to go.
+                    int x = p % w;
+                    if (x > 0 && !from[p - 1] || x < w - 1 && !from[p + 1] || p >= w && !from[p - w] || p < n - w && !from[p + w]) queue[tail++] = p;
+                }
+                while (head < tail)
+                {
+                    int p = queue[head++], x = p % w, next = steps[p] + 1;
+                    if (next > limit) break;
+                    if (x > 0) Step(p - 1, next);
+                    if (x < w - 1) Step(p + 1, next);
+                    if (p >= w) Step(p - w, next);
+                    if (p < n - w) Step(p + w, next);
+                }
+                return steps;
+
+                void Step(int q, int next)
+                {
+                    if (steps[q] >= 0 || within != null && !within[q]) return;
+                    steps[q] = next;
+                    queue[tail++] = q;
+                }
             }
         }
 
