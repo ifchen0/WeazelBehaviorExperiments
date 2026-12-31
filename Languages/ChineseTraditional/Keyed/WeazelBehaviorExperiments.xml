@@ -17,6 +17,14 @@
   <WBE_HelmetHair>鼬族頭盔只露出下方的頭髮</WBE_HelmetHair>
   <WBE_HelmetHair_Desc>頭髮不再從鼬族頭盔四周穿出，只畫出頭盔下方的部分，並收窄到符合頭盔寬度。只影響外觀。</WBE_HelmetHair_Desc>
 
+  <WBE_ProductionLimit>庫存上限</WBE_ProductionLimit>
+  <WBE_ProductionLimit_Desc>倉庫裡的{0}達到這個數量後，就不再自動補充精華。已裝入的精華仍會用完，所以庫存可能略高於上限；沒做完的批次會保留進度，之後再繼續。仍可手動下令補充。</WBE_ProductionLimit_Desc>
+  <WBE_ProductionLimit_None>不限制</WBE_ProductionLimit_None>
+  <WBE_ProductionLimit_Value>{0}達到{1}個時停止補充精華</WBE_ProductionLimit_Value>
+  <WBE_ProductionLimit_Status>庫存上限：{0} / {1}</WBE_ProductionLimit_Status>
+  <WBE_ProductionLimit_Reached>庫存上限：{0} / {1}（已停止補充精華）</WBE_ProductionLimit_Reached>
+  <WBE_ProductionBlocked>無法產出：建築周圍沒有空位</WBE_ProductionBlocked>
+
   <WBE_CaravanRaidArrived>一支{XCC_name}突擊隊尾隨{CARAVAN_name}的商隊而來，準備襲擊商隊。</WBE_CaravanRaidArrived>
   <WBE_DriftPlunderArrived>{FACTION_name}派了一支小隊來「維持良好關係」，正要拿走你的銀幣。</WBE_DriftPlunderArrived>
   <WBE_AidPlunderMessage>{FACTION_name}支援隊毫髮無傷，認為你在浪費他們的時間，離開前正在拿走銀幣作為補償。</WBE_AidPlunderMessage>

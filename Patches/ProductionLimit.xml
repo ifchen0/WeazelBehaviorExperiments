@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Swaps in the subclass from ProductionLimit.cs, which also sets the other values it needs.
+       A sequence, so defaultLimit is not added if the swap finds nothing. -->
+  <Operation Class="PatchOperationSequence">
+    <operations>
+      <li Class="PatchOperationAttributeSet">
+        <xpath>/Defs/ThingDef[defName="WeazelEssenceRefiner" or defName="WeazelGAMIncubation"]/comps/li[@Class="FuPoSpa.CompProperties_FuelPoweredSpawner"]</xpath>
+        <attribute>Class</attribute>
+        <value>WeazelBehaviorExperiments.CompProperties_LimitedSpawner</value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>/Defs/ThingDef[defName="WeazelEssenceRefiner"]/comps/li[@Class="WeazelBehaviorExperiments.CompProperties_LimitedSpawner"]</xpath>
+        <value><defaultLimit>1000</defaultLimit></value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>/Defs/ThingDef[defName="WeazelGAMIncubation"]/comps/li[@Class="WeazelBehaviorExperiments.CompProperties_LimitedSpawner"]</xpath>
+        <value><defaultLimit>300</defaultLimit></value>
+      </li>
+    </operations>
+  </Operation>
+</Patch>

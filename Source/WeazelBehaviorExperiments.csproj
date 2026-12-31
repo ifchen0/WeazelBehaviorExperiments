@@ -18,6 +18,7 @@
     <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(Managed)\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(Managed)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="0Harmony"><HintPath>$(Workshop)\2009463077\1.6\Assemblies\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="FuPoSpa"><HintPath>$(Workshop)\3820790624\1.6\Assemblies\FuPoSpa.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="AlienRace"><HintPath>$(Workshop)\839005762\1.6\Assemblies\AlienRace.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 </Project>

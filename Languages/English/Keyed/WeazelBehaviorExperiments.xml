@@ -17,6 +17,14 @@
   <WBE_HelmetHair>Weazel helmets show only the hair below them</WBE_HelmetHair>
   <WBE_HelmetHair_Desc>Hair no longer sticks out around Weazel helmets: only the part below the helmet is drawn, narrowed to fit it. Looks only.</WBE_HelmetHair_Desc>
 
+  <WBE_ProductionLimit>Stock limit</WBE_ProductionLimit>
+  <WBE_ProductionLimit_Desc>Stop refilling this building once your storage holds this much {0}. Essence already loaded is still used, so stock can end up a little over the limit; an unfinished batch waits and continues later. You can still order a refill by hand.</WBE_ProductionLimit_Desc>
+  <WBE_ProductionLimit_None>No limit</WBE_ProductionLimit_None>
+  <WBE_ProductionLimit_Value>Stop refilling at {1} {0}</WBE_ProductionLimit_Value>
+  <WBE_ProductionLimit_Status>Stock limit: {0} / {1}</WBE_ProductionLimit_Status>
+  <WBE_ProductionLimit_Reached>Stock limit: {0} / {1} (refilling stopped)</WBE_ProductionLimit_Reached>
+  <WBE_ProductionBlocked>Output blocked: no free space around the building</WBE_ProductionBlocked>
+
   <WBE_CaravanRaidArrived>An {XCC_name} strike team has followed the {CARAVAN_name} caravan here and is moving in to attack it.</WBE_CaravanRaidArrived>
   <WBE_DriftPlunderArrived>{FACTION_name} has sent a squad to "keep relations good". It is about to take your silver.</WBE_DriftPlunderArrived>
   <WBE_AidPlunderMessage>The {FACTION_name} squad left unscratched and feels you wasted its time. It is taking silver on the way out as compensation.</WBE_AidPlunderMessage>

@@ -26,6 +26,14 @@ Weazel helmets hide the ears but not the hair, so the whole hairstyle sticks out
 [*]When the helmet is off or not shown, the full hair is drawn as usual.
 [/list]
 
+[h2]Essence refiner and G.A.M. incubator[/h2]
+Colonists refill the essence refiner and the G.A.M. incubator for as long as there is essence.
+[list]
+[*]Stock limit: a button on each building stops the refilling once your storage holds that much of its product. Essence already loaded is still used, and an unfinished batch continues later. Default: 1000 purified essence for the refiner, 300 G.A.M. for the incubator; 0 means no limit.
+[*]A power cut no longer uses up essence while production stands still.
+[*]A finished batch is no longer lost when products are lying next to the refiner or there is no free space around the building. It waits until there is room.
+[/list]
+
 [h2]Compatibility fix: tree canopies[/h2]
 With a mod that draws trees over pawns, such as Better Trees, Weazel clothes, ears and tails showed on top of the canopies in some facings. They now stay under them (the last picture above). Looks only, no setting.
 

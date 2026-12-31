@@ -34,6 +34,12 @@ Weazel helmets hide the ears but not the hair, so the whole hairstyle sticks out
 - When the helmet is off or not shown, the full hair is drawn as usual.
 - Looks only. Can be turned off in the mod settings.
 
+Essence refiner and G.A.M. incubator
+Colonists refill the essence refiner and the G.A.M. incubator for as long as there is essence.
+- Stock limit: a button on each building stops the refilling once your storage holds that much of its product. Essence already loaded is still used, and an unfinished batch continues later. Default: 1000 purified essence for the refiner, 300 G.A.M. for the incubator; 0 means no limit.
+- A power cut no longer uses up essence while production stands still.
+- A finished batch is no longer lost when products are lying next to the refiner or there is no free space around the building. It waits until there is room.
+
 Notes
 - A strike team member carries off the most valuable load within a wide radius, your stockpiles included, or leaves empty-handed. Squads collecting from you take one stack of silver each. Strike teams leave closed rooms alone; a squad you called in knows its way around and opens your doors.
 - A message in the top-left corner appears when something touches you: a strike team arriving, a squad taking your silver (no letters). Looting a beaten caravan and collecting battlefield gear happen without one.
