@@ -21,7 +21,7 @@ Weazel helmets hide the ears but not the hair, so the whole hairstyle sticks out
 [*]Measuring: the width of the hair in a 40 px band at the helmet's lower edge is compared with the helmet's widest part. In side view it is compared with the helmet's width at that edge. Sizes are for a 512 px hair texture.
 [*]Too wide: the hair is narrowed to the helmet's width. Only the outer 30% of each side changes, most at the edge and fading out over the next 110 px, so the hair next to the face and the ends of long hair stay as they are.
 [*]Tips that flick outwards (front and back view): if the hair fits inside the helmet at its widest part and the tips reach out at least 21 px further, they are not narrowed and stay pointed.
-[*]Hair that would only show as a thin line or a short stub (less than 7 px past the helmet, 26 px for closed helmets) is hidden.
+[*]Hair that would only show as a thin line or a short stub (less than 7 px past the helmet, 26 px on the face side of closed helmets) is hidden.
 [*]The fitted hair is made in game from Weazel Mode's own textures, once for each hairstyle and helmet when it is first seen, and then reused. No texture is replaced, and changes to Weazel Mode's art carry over.
 [*]When the helmet is off or not shown, the full hair is drawn as usual.
 [/list]

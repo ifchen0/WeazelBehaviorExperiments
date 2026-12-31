@@ -86,7 +86,9 @@ namespace WeazelBehaviorExperiments
                 DrawData draw = helmetNode.Props.drawData;
                 var placement = new Placement(hairMesh.bounds.size, helmetMesh.bounds.size * (draw?.ScaleFor(pawn) ?? 1f), draw?.OffsetForRot(source) ?? Vector3.zero);
                 trim.original[i] = hairMat;
-                var key = new BakeKey(hairTex, helmetTex, source.IsHorizontal, closed, placement);
+                // Which way a closed helmet's face points in a side picture; 0 for other pictures and open helmets.
+                int face = closed && source.IsHorizontal ? (source == Rot4.East ? 1 : -1) : 0;
+                var key = new BakeKey(hairTex, helmetTex, source.IsHorizontal, closed, face, placement);
                 if (!baked.TryGetValue(key, out Texture2D texture))
                 {
                     if (CanWait)
@@ -152,7 +154,7 @@ namespace WeazelBehaviorExperiments
             Texture2D texture;
             try
             {
-                texture = HelmetHairBaker.Bake(key.hair, key.helmet, key.side, key.closed, key.placement);
+                texture = HelmetHairBaker.Bake(key.hair, key.helmet, key.side, key.closed, key.face, key.placement);
             }
             catch (Exception e)
             {
@@ -176,20 +178,22 @@ namespace WeazelBehaviorExperiments
     {
         public readonly Texture2D hair, helmet;
         public readonly bool side, closed;
+        public readonly int face;
         public readonly Placement placement;
 
-        public BakeKey(Texture2D hair, Texture2D helmet, bool side, bool closed, Placement placement)
+        public BakeKey(Texture2D hair, Texture2D helmet, bool side, bool closed, int face, Placement placement)
         {
             this.hair = hair;
             this.helmet = helmet;
             this.side = side;
             this.closed = closed;
+            this.face = face;
             this.placement = placement;
         }
 
-        public bool Equals(BakeKey o) => ReferenceEquals(hair, o.hair) && ReferenceEquals(helmet, o.helmet) && side == o.side && closed == o.closed && placement.Equals(o.placement);
+        public bool Equals(BakeKey o) => ReferenceEquals(hair, o.hair) && ReferenceEquals(helmet, o.helmet) && side == o.side && closed == o.closed && face == o.face && placement.Equals(o.placement);
         public override bool Equals(object obj) => obj is BakeKey o && Equals(o);
-        public override int GetHashCode() => (RuntimeHelpers.GetHashCode(hair), RuntimeHelpers.GetHashCode(helmet), side, closed, placement).GetHashCode();
+        public override int GetHashCode() => (RuntimeHelpers.GetHashCode(hair), RuntimeHelpers.GetHashCode(helmet), side, closed, face, placement).GetHashCode();
     }
 
     // Where the helmet sits relative to the hair, in cells. Children and other head sizes get their own picture.

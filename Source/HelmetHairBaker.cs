@@ -13,15 +13,15 @@ namespace WeazelBehaviorExperiments
         private const float Inner = 0.7f;      // hair within this part of the helmet's half width is not squeezed
         private const float Flick = 21f;       // tips reaching out this much further than the hair above them flick outwards
         private const float Sliver = 7f;       // hair reaching out less than this from the helmet shows as a stray 1 px line
-        private const float ClosedStub = 26f;  // the same for a whole piece of hair under a closed helmet, which hides most short hair
+        private const float ClosedStub = 26f;  // the same for a whole piece of hair under a closed helmet (face side only in side pictures)
         private const float SoftEdge = 4f;     // hidden hair keeps this far from the helmet's half transparent edge
 
         private static readonly Dictionary<Texture2D, byte[]> helmetAlpha = new Dictionary<Texture2D, byte[]>();
 
-        public static Texture2D Bake(Texture2D hair, Texture2D helmet, bool side, bool closed, Placement placement)
+        public static Texture2D Bake(Texture2D hair, Texture2D helmet, bool side, bool closed, int face, Placement placement)
         {
             int w = hair.width, h = hair.height;
-            Color32[] pixels = Trim(ReadTopDown(hair), HelmetMask(helmet, w, h, placement), w, h, side, closed);
+            Color32[] pixels = Trim(ReadTopDown(hair), HelmetMask(helmet, w, h, placement), w, h, side, closed, face);
             var result = new Texture2D(w, h, TextureFormat.RGBA32, true)
             {
                 name = hair.name + "_" + helmet.name,
@@ -65,7 +65,7 @@ namespace WeazelBehaviorExperiments
             return mask;
         }
 
-        private static Color32[] Trim(Color32[] hair, bool[] mask, int w, int h, bool side, bool closed)
+        private static Color32[] Trim(Color32[] hair, bool[] mask, int w, int h, bool side, bool closed, int face)
         {
             float px = w / 512f;
             // Helmet outline: first / last covered pixel of every row and column (last is exclusive, -1 = none).
@@ -150,7 +150,7 @@ namespace WeazelBehaviorExperiments
                     if (!keep && y < (x < mid ? freeLeft : freeRight)) result[row + x] = default;
                 }
             }
-            DropSlivers(result, mask, w, h, Mathf.RoundToInt(Sliver * px), Mathf.RoundToInt((closed ? ClosedStub : Sliver) * px), Mathf.RoundToInt(SoftEdge * px));
+            DropSlivers(result, mask, w, h, Mathf.RoundToInt(Sliver * px), Mathf.RoundToInt((closed ? ClosedStub : Sliver) * px), Mathf.RoundToInt(SoftEdge * px), face, center);
             return result;
 
             // 'free' becomes the row where the tips leave the opening.
@@ -181,9 +181,11 @@ namespace WeazelBehaviorExperiments
         }
 
         // Hair that barely reaches past the helmet looks like a stray line or a cut-off stub, so it is hidden: thin rims
-        // along the helmet (less than 'sliver' out) and whole pieces that never get 'stub' out. Hidden hair is also cleared
-        // under the helmet's edge, where it would shine through the half transparent pixels.
-        private static void DropSlivers(Color32[] hair, bool[] mask, int w, int h, int sliver, int stub, int softEdge)
+        // along the helmet (less than 'sliver' out) and whole pieces that never get 'stub' out. In a side picture ('face' is
+        // the direction the face points) only the face side uses 'stub': hair behind the neck is the back of the hairstyle,
+        // not a lock cut off by the chin, so there 'sliver' is enough. Hidden hair is also cleared under the helmet's edge,
+        // where it would shine through the half transparent pixels.
+        private static void DropSlivers(Color32[] hair, bool[] mask, int w, int h, int sliver, int stub, int softEdge, int face, float center)
         {
             int n = w * h, head = 0, tail = 0;
             var queue = new int[n];
@@ -209,7 +211,7 @@ namespace WeazelBehaviorExperiments
             }
             int[] reach = Distance(null, stub - 1);
             // Pieces that get far enough out, then their hair within a short way of where it is no longer a thin rim.
-            for (int p = 0; p < n; p++) start[p] = visible[p] && reach[p] < 0;
+            for (int p = 0; p < n; p++) start[p] = visible[p] && (reach[p] < 0 || reach[p] >= sliver && face != 0 && (p % w + 0.5f - center) * face <= 0f);
             int[] piece = Distance(visible, n);
             for (int p = 0; p < n; p++) start[p] = piece[p] >= 0 && (reach[p] < 0 || reach[p] >= sliver);
             int[] kept = Distance(visible, 2 * sliver);
