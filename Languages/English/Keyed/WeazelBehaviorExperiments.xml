@@ -16,6 +16,8 @@
   <WBE_DriftPlunderMinWealth_Desc>Checked on your richest home map. Below it, the vanilla drift applies. The default 14000 is where vanilla wealth starts adding raid points.</WBE_DriftPlunderMinWealth_Desc>
   <WBE_HelmetHair>Weazel helmets show only the hair below them</WBE_HelmetHair>
   <WBE_HelmetHair_Desc>Hair no longer sticks out around Weazel helmets: only the part below the helmet is drawn, narrowed to fit it. Looks only.</WBE_HelmetHair_Desc>
+  <WBE_MollyNumbers>Paint numbers on mollies</WBE_MollyNumbers>
+  <WBE_MollyNumbers_Desc>The number at the end of a molly's name is painted on its hull, up to three digits. Mollies whose name does not end in a number stay plain. Looks only.</WBE_MollyNumbers_Desc>
 
   <WBE_ProductionLimit>Stock limit</WBE_ProductionLimit>
   <WBE_ProductionLimit_Desc>Stop refilling this building once your storage holds this much {0}. Essence already loaded is still used, so stock can end up a little over the limit; an unfinished batch waits and continues later. You can still order a refill by hand.</WBE_ProductionLimit_Desc>

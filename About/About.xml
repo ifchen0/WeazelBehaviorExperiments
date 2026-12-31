@@ -40,6 +40,9 @@ Colonists refill the essence refiner and the G.A.M. incubator for as long as the
 - A power cut no longer uses up essence while production stands still.
 - A finished batch is no longer lost when products are lying next to the refiner or there is no free space around the building. It waits until there is room.
 
+Numbers on mollies
+The number at the end of a molly's name (Molly 24) is painted on its hull, so you can tell them apart. Up to three digits; a molly whose name does not end in a number stays plain. Looks only. Can be turned off in the mod settings.
+
 Notes
 - A strike team member carries off the most valuable load within a wide radius, your stockpiles included, or leaves empty-handed. Squads collecting from you take one stack of silver each. Strike teams leave closed rooms alone; a squad you called in knows its way around and opens your doors.
 - A message in the top-left corner appears when something touches you: a strike team arriving, a squad taking your silver (no letters). Looting a beaten caravan and collecting battlefield gear happen without one.

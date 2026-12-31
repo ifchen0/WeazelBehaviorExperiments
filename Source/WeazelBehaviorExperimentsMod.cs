@@ -21,6 +21,7 @@ namespace WeazelBehaviorExperiments
         // Colony wealth below this is not worth a visit. Default: vanilla's 14000, where wealth starts adding raid points.
         public int driftPlunderMinWealth = 14000;
         public bool helmetHair = true;
+        public bool mollyNumbers = true;
 
         public override void ExposeData()
         {
@@ -32,6 +33,7 @@ namespace WeazelBehaviorExperiments
             Scribe_Values.Look(ref driftPlunder, "driftPlunder", true);
             Scribe_Values.Look(ref driftPlunderMinWealth, "driftPlunderMinWealth", 14000);
             Scribe_Values.Look(ref helmetHair, "helmetHair", true);
+            Scribe_Values.Look(ref mollyNumbers, "mollyNumbers", true);
         }
     }
 
@@ -68,6 +70,7 @@ namespace WeazelBehaviorExperiments
             bool helmetHair = Settings.helmetHair;
             listing.CheckboxLabeled("WBE_HelmetHair".Translate(), ref Settings.helmetHair, "WBE_HelmetHair_Desc".Translate());
             if (helmetHair != Settings.helmetHair) HelmetHair.RefreshAllPawns();
+            listing.CheckboxLabeled("WBE_MollyNumbers".Translate(), ref Settings.mollyNumbers, "WBE_MollyNumbers_Desc".Translate());
             listing.End();
         }
     }

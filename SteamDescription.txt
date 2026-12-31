@@ -29,9 +29,17 @@ Weazel helmets hide the ears but not the hair, so the whole hairstyle sticks out
 [h2]Essence refiner and G.A.M. incubator[/h2]
 Colonists refill the essence refiner and the G.A.M. incubator for as long as there is essence.
 [list]
-[*]Stock limit (the last picture above): a button on each building stops the refilling once your storage holds that much of its product. Essence already loaded is still used, and an unfinished batch continues later. Default: 1000 purified essence for the refiner, 300 G.A.M. for the incubator; 0 means no limit.
+[*]Stock limit (the stock limit picture above): a button on each building stops the refilling once your storage holds that much of its product. Essence already loaded is still used, and an unfinished batch continues later. Default: 1000 purified essence for the refiner, 300 G.A.M. for the incubator; 0 means no limit.
 [*]A power cut no longer uses up essence while production stands still.
 [*]A finished batch is no longer lost when products are lying next to the refiner or there is no free space around the building. It waits until there is room.
+[/list]
+
+[h2]Numbers on mollies[/h2]
+The number at the end of a molly's name (Molly 24) is painted on its hull, so you can tell them apart (the last picture above).
+[list]
+[*]Up to three digits. Names you typed yourself count too; a molly whose name does not end in a number stays plain.
+[*]Renaming a molly repaints it right away.
+[*]Looks only. Can be turned off in the mod settings.
 [/list]
 
 [h2]Compatibility fix: tree canopies[/h2]
@@ -42,7 +50,7 @@ With a mod that draws trees over pawns, such as Better Trees, Weazel clothes, ea
 [*]A strike team member carries off the most valuable load within a wide radius, a defeated caravan's goods and your stockpiles alike, or leaves empty-handed. Squads collecting from you take one stack of silver each. Strike teams leave closed rooms alone; a squad you called in knows its way around and opens your doors.
 [*]A message in the top-left corner appears when something touches you: a strike team arriving, a squad taking your silver (no letters). Looting a beaten caravan and collecting battlefield gear happen without one.
 [*]Attacking the team turns XCC hostile, as with any neutral visitor.
-[*]The caravan chance, the kidnapping, the wasted-time behaviour, the battlefield spoils, the ceremony goodwill loss, the relations squad (with its wealth threshold) and the hair under helmets can be changed in the mod settings.
+[*]The caravan chance, the kidnapping, the wasted-time behaviour, the battlefield spoils, the ceremony goodwill loss, the relations squad (with its wealth threshold), the hair under helmets and the numbers on mollies can be changed in the mod settings.
 [*]Safe to add to an existing save. Remove it only when no XCC strike team or collecting squad is on the map.
 [/list]
 [hr][/hr]

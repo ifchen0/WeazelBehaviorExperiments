@@ -16,6 +16,8 @@
   <WBE_DriftPlunderMinWealth_Desc>以財富最高的玩家基地計算，低於這個值時照原版好感度下滑。預設14000是原版財富開始增加襲擊點數的門檻。</WBE_DriftPlunderMinWealth_Desc>
   <WBE_HelmetHair>鼬族頭盔只露出下方的頭髮</WBE_HelmetHair>
   <WBE_HelmetHair_Desc>頭髮不再從鼬族頭盔四周穿出，只畫出頭盔下方的部分，並收窄到符合頭盔寬度。只影響外觀。</WBE_HelmetHair_Desc>
+  <WBE_MollyNumbers>在茉莉身上漆編號</WBE_MollyNumbers>
+  <WBE_MollyNumbers_Desc>把茉莉名字結尾的數字漆在車體上，最多三位數。名字結尾沒有數字的不漆。只影響外觀。</WBE_MollyNumbers_Desc>
 
   <WBE_ProductionLimit>庫存上限</WBE_ProductionLimit>
   <WBE_ProductionLimit_Desc>倉庫裡的{0}達到這個數量後，就不再自動補充精華。已裝入的精華仍會用完，所以庫存可能略高於上限；沒做完的批次會保留進度，之後再繼續。仍可手動下令補充。</WBE_ProductionLimit_Desc>
